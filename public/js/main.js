@@ -433,7 +433,7 @@ async function mountWalk() {
     showWalkPhoto(0); setWalkCard(0); walkMounting = false; return;
   }
   try {
-    const m = await import("./walk3d.js?v=2");
+    const m = await import("./walk3d.js?v=3");
     buildHotspots(m.STOPS);
     const hsEls = () => $$(".hs", walkUI.hs);
     walkApi = await m.mount(walk, {

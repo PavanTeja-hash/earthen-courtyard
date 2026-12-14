@@ -359,10 +359,38 @@ export async function mount(root, opts = {}) {
     await new Promise((r) => setTimeout(r, 0)); // keep the loader animating
   }
   const big = lo ? "Oak Medium" : "Oak Large";
+  /* Pruning: after the gate nothing may hang in the camera's way or in front of the cottage stage.
+     Leaf cards and branch faces inside those zones are cut away, so the only leaves you pass through are at the door. */
+  const railPts = new THREE.CatmullRomCurve3(RAIL.map((r) => new THREE.Vector3(...r.p)), false, "centripetal", 0.5).getSpacedPoints(260).filter((q) => q.z < 11.5);
+  const CLEAR_R = 3.2, CLEAR_R2 = CLEAR_R * CLEAR_R;
+  const inStage = (v) => v.x > -7 && v.x < 7 && v.z > -24 && v.z < -9.5 && v.y < 9;      // the cottage verandah and the view onto it
+  const overPath = (v) => v.x > -2.4 && v.x < 2.4 && v.z > -24 && v.z < 11.5 && v.y < 7.5; // the stone path itself
+  const nearRail = (v) => { for (let k = 0; k < railPts.length; k++) { const q = railPts[k]; const dx = v.x - q.x, dy = (v.y - q.y) * 0.8, dz = v.z - q.z; if (dx * dx + dy * dy + dz * dz < CLEAR_R2) return true; } return false; };
+  const blocked = (v) => inStage(v) || overPath(v) || nearRail(v);
+  const _v = new THREE.Vector3(), _c = new THREE.Vector3();
+  function prune(tree) {
+    tree.updateMatrixWorld(true);
+    tree.traverse((m) => {
+      if (!m.isMesh || !m.geometry || !m.geometry.index) return;
+      const g = m.geometry, pos = g.attributes.position, idx = g.index.array, isLeaf = m.material && m.material.name === "leaves";
+      const step = isLeaf ? 6 : 3; // a leaf card is two triangles
+      const keep = []; let cut = 0;
+      for (let i = 0; i < idx.length; i += step) {
+        _c.set(0, 0, 0);
+        for (let k = 0; k < 3; k++) { _v.fromBufferAttribute(pos, idx[i + k]).applyMatrix4(m.matrixWorld); _c.add(_v); }
+        _c.multiplyScalar(1 / 3);
+        if (blocked(_c)) { cut++; continue; }
+        for (let k = 0; k < step; k++) keep.push(idx[i + k]);
+      }
+      if (!cut) return;
+      const ng = g.clone(); ng.setIndex(keep); ng.computeBoundingSphere(); track(ng); m.geometry = ng;
+    });
+  }
   const place = (name, x, z, s = 1, ry = 0) => {
     const p = protos[name]; if (!p) return null;
     const def = treeDefs.find((d) => d[0] === name); const base = def ? def[1] : 1;
     const c = p.clone(true); c.position.set(x, 0, z); c.scale.setScalar(base * s); c.rotation.y = ry;
+    prune(c);
     scene.add(c);
     // trunk collider (a narrow column, the canopy sits well above head height)
     const r0 = name.startsWith("Oak") ? 0.9 : name.startsWith("Bush") ? 0.8 : 0.45; colliders.push(new THREE.Box3(new THREE.Vector3(x - r0 * s, 0, z - r0 * s), new THREE.Vector3(x + r0 * s, 4.5, z + r0 * s)));

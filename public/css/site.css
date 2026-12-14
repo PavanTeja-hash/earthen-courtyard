@@ -48,7 +48,7 @@ p { margin: 0 0 1em; }
   font-size: clamp(40px, 6.4vw, 104px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 .4em; padding-bottom: .08em;
 }
 .display em { font-weight: 400; color: var(--turf); }
-.arrival .display em { color: #c79a00; }
+.arrival .display em { color: var(--turf); }
 body[data-theme="night"] .display em { color: var(--bulb); }
 .lead { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.55; }
 .split .wd { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .16em; margin: 0 -.02em -.16em; }
@@ -279,7 +279,7 @@ body[data-theme="night"] .space__text h3 em { color: var(--bulb); }
 .spaces.has-gl .space__photo { visibility: hidden; }
 .spaces__door { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
 .spaces__door .hole { position: absolute; left: 50%; top: 47%; width: min(52vw, 47vh); height: min(68vh, 86vw); transform: translate(-50%, -50%); transform-origin: 50% 55%;
-  border-radius: 999px 999px 4px 4px / min(26vw, 23.5vh) min(26vw, 23.5vh) 4px 4px; box-shadow: 0 0 0 220vmax var(--bg), inset 0 0 0 9px #e2b20e, inset 0 0 0 10px rgba(80,60,0,.35); transition: box-shadow 1.1s var(--e); }
+  border-radius: 999px 999px 4px 4px / min(26vw, 23.5vh) min(26vw, 23.5vh) 4px 4px; box-shadow: 0 0 0 220vmax var(--bg), inset 0 0 0 9px var(--turf), inset 0 0 0 10px rgba(19,32,15,.35); transition: box-shadow 1.1s var(--e); }
 @media (min-width: 961px) { .spaces__door .hole { left: 38%; } }
 .spaces__ui { position: absolute; z-index: 6; left: var(--pad); bottom: clamp(22px, 4vh, 40px); display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
 .spaces__ui .round { background: var(--bg); }
@@ -520,7 +520,7 @@ body[data-theme="day"] .blank--date input { color-scheme: light; }
 .logo .logo__fan, .logo .logo__seam { fill: none; stroke: rgba(90,60,0,.6); stroke-width: 1; stroke-linecap: round; }
 .logo .logo__knob { fill: #8a6a10; }
 /* yellow door frames on the arched photos */
-.arrival .arch { border: 8px solid #e2b20e; box-shadow: 0 0 0 1px rgba(80,60,0,.25); }
+.arrival .arch { border: 8px solid var(--turf); box-shadow: 0 0 0 1px rgba(19,32,15,.25); }
 /* spaces: cross-fade in place */
 .space.is-on .space__photo { will-change: opacity; }
 /* teams: hover preview */
