@@ -173,14 +173,6 @@ function updateClock(y) {
 function setTheme(t) { if (body.dataset.theme !== t) body.dataset.theme = t; }
 ScrollTrigger.addEventListener("refresh", () => { buildAnchors(); updateClock(lenis.scroll); });
 
-/* ================= CREME THEME TOGGLE ================= */
-(() => {
-  const btn = $(".nav__theme"); if (!btn) return;
-  const sync = () => { const on = body.classList.contains("is-creme"); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Switch back to the garden theme" : "Switch to the creme theme"); $(".lbl", btn).textContent = on ? "Garden" : "Creme"; };
-  btn.addEventListener("click", () => { body.classList.toggle("is-creme"); try { localStorage.setItem("ec-theme", body.classList.contains("is-creme") ? "creme" : "garden"); } catch (e) {} sync(); });
-  sync();
-})();
-
 /* ================= REVEALS ================= */
 $$(".split").forEach((el) => gsap.from($$(".wd > span", el), { yPercent: 115, duration: 1.25, stagger: 0.04, scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
 ScrollTrigger.batch(".reveal", { start: "top 90%", once: true, onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }) });

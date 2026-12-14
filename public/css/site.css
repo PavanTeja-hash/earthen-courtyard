@@ -529,17 +529,3 @@ body[data-theme="day"] .blank--date input { color-scheme: light; }
 .peek img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; background: #1d261b; }
 .peek figcaption { margin-top: 9px; padding: 0 4px; font-size: 10.5px; line-height: 1.5; letter-spacing: .04em; text-transform: none; color: var(--ink); }
 
-/* ================= CREME THEME (toggle in the nav) ================= */
-.nav__theme { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; padding: 6px 2px; }
-.nav__theme .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor; background: linear-gradient(135deg, #f3e7cf 50%, #13200f 50%); transition: transform .5s var(--e); }
-body.is-creme .nav__theme .sw { transform: rotate(180deg); }
-@media (max-width: 760px) { .nav__theme .lbl { display: none; } }
-body.is-creme[data-theme] {
-  --bg: #f4ead6; --bg-2: #efe2c7; --ink: #2d2416; --muted: #7b6c52; --line: rgba(45,36,22,.16); --card: #fbf4e6;
-  --accent: #e2b20e; --accent-ink: #2d2416; --bulb: #a97a0a; --glow: 0; --turf: #4a6b2a;
-}
-body.is-creme { transition: background-color .6s var(--e), color .6s var(--e); }
-body.is-creme .display em, body.is-creme .space__text h3 em { color: #a97a0a; }
-body.is-creme .arrival .display em { color: var(--turf); }
-body.is-creme .bokeh { opacity: 0; }
-body.is-creme .foot-end__word em { color: #b8860b; }
