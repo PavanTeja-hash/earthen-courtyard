@@ -9,11 +9,11 @@
 <meta property="og:title" content="Earthen Courtyard, Bengaluru">
 <meta property="og:description" content="Behind a yellow door: a garden for 10 to 200 guests, from golden hour to lights down.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three.module.min.js",
@@ -31,21 +31,19 @@
 <!-- ================= INTRO: the yellow door ================= -->
 <div class="door" id="door" aria-hidden="true">
   <div class="door__wall"></div>
-  <div class="door__frame">
-    <svg class="door__arch" viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet">
-      <path class="door__line" d="M10 300 V110 A90 90 0 0 1 190 110 V300" />
-      <path class="door__fan" d="M100 110 Q70 70 30 90 M100 110 Q85 55 60 40 M100 110 Q100 45 100 22 M100 110 Q115 55 140 40 M100 110 Q130 70 170 90" />
-    </svg>
-    <div class="door__leaves">
-      <div class="door__leaf door__leaf--l"><i></i></div>
-      <div class="door__leaf door__leaf--r"><i></i></div>
-    </div>
-    <div class="door__glow"></div>
-  </div>
   <div class="door__type">
     <p class="mono door__time">4:30 PM</p>
     <p class="door__word">Earthen <em>Courtyard</em></p>
     <p class="mono door__sub">Party venue &middot; DIY studio</p>
+  </div>
+  <div class="door__frame">
+    <div class="door__mould"><span class="door__key"></span></div>
+    <div class="door__open">
+      <div class="door__glow"></div>
+      <div class="door__leaf door__leaf--l"><span class="pn pn1"></span><span class="pn pn2"></span><span class="pn pn3"></span><b class="hinge hg1"></b><b class="hinge hg2"></b><b class="hinge hg3"></b><i class="ring"></i><span class="shade"></span></div>
+      <div class="door__leaf door__leaf--r"><span class="pn pn1"></span><span class="pn pn2"></span><span class="pn pn3"></span><b class="hinge hg1"></b><b class="hinge hg2"></b><b class="hinge hg3"></b><i class="ring"></i><span class="shade"></span></div>
+    </div>
+    <div class="door__step"></div>
   </div>
   <button class="door__skip mono" type="button" aria-label="Skip intro">Skip</button>
 </div>
@@ -57,7 +55,7 @@
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top" aria-label="Earthen Courtyard, back to top">
-    <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M2 29V12a10 10 0 0 1 20 0v17z"/><path d="M12 29V12" /></svg>
+    <svg class="logo" viewBox="0 0 40 52" aria-hidden="true"><path class="logo__frame" d="M2 51V20a18 18 0 0 1 36 0v31z"/><path class="logo__door" d="M7 51V21a13 13 0 0 1 26 0v30z"/><path class="logo__fan" d="M20 21L11.5 14M20 21L15.5 10M20 21V8.2M20 21L24.5 10M20 21L28.5 14"/><path class="logo__seam" d="M20 21v30M7 21h26"/><circle class="logo__knob" cx="17.6" cy="36" r="1.1"/><circle class="logo__knob" cx="22.4" cy="36" r="1.1"/></svg>
     <span>Earthen <em>Courtyard</em></span>
   </a>
   <div class="nav__clock mono" aria-live="off"><i></i><span data-clock>4:30 PM</span></div>
@@ -139,17 +137,16 @@
     <div class="arrival__copy">
       <p class="lead reveal">On the 80 Feet Road in Subramanyapura, a white wall and a sunflower-yellow arched door. Step through and the city goes quiet: a long stone path between white kerbs, soft lawns on either side, terracotta bowls of lilies, and old trees that will hold the lights tonight.</p>
       <p class="reveal">Earthen Courtyard is a party venue and DIY studio. Every celebration here is dressed by its own in-house stylists, Craftillicious, so the people who know the garden best design your day in it.</p>
-      <p class="badge mono reveal"><i></i>Listed on Google as women-owned</p>
+      <p class="badge mono reveal"><i></i>A women-owned venue</p>
     </div>
     <figure class="arch arch--small reveal-img"><img data-img="dayLawn" data-px="600" alt=""></figure>
   </div>
   <ul class="facts">
     <li><b data-count="200">0</b><span>guests at most, standing</span></li>
-    <li><b data-count="150">0</b><span>seated on the lawn<sup>1</sup></span></li>
+    <li><b data-count="150">0</b><span>seated on the lawn</span></li>
     <li><b data-count="2">0</b><span>slots a day, morning or evening</span></li>
-    <li><b data-count="4.5" data-dec="1">0</b><span>on Google, from 290 reviews</span></li>
+    <li><b data-count="4.5" data-dec="1">0</b><span>average rating, from 290 reviews</span></li>
   </ul>
-  <p class="foot mono"><sup>1</sup> As listed on WedMeGood. Other figures from the venue's own site and Google listing.</p>
 </section>
 
 <!-- ================= II. SPACES (doorways) ================= -->
@@ -281,7 +278,7 @@
 <section data-full class="film" id="film" data-time="8:15 PM">
   <div class="film__pin">
     <div class="film__frame">
-      <img class="film__img" data-img="palmCottage" alt="">
+      <img class="film__img" data-img="lightTree" alt="">
       <video class="film__video" muted playsinline preload="none" data-src="videos/film.mp4"></video>
       <div class="film__sweep"></div>
     </div>
@@ -302,11 +299,12 @@
     <p class="lead reveal">Offsites, launches, family days and small talks feel different under trees. A private, lit, weatherproof garden in South Bengaluru, without the formality of a banquet hall.</p>
   </div>
   <ol class="teams__list">
-    <li class="reveal"><span class="mono">01</span><h3>Offsites</h3><p>Sessions under the clear tent, lunch from the shamiyana, games on the lawn.</p></li>
-    <li class="reveal"><span class="mono">02</span><h3>Launches</h3><p>A styled backdrop, an arrival through the yellow door, and lights that photograph well after dark.</p></li>
-    <li class="reveal"><span class="mono">03</span><h3>Conferences and talks</h3><p>Small-format panels and workshops, with a Bluetooth speaker and two cordless mics ready.</p></li>
-    <li class="reveal"><span class="mono">04</span><h3>Family days</h3><p>Bouncy castles, a kids' play area, caricature and tattoo artists, all on request.</p></li>
+    <li class="reveal" data-peek="dayLawn" data-peek-cap="Breakout circles on the lawn, lunch under the shamiyana."><span class="mono">01</span><h3>Offsites</h3><p>Sessions under the clear tent, lunch from the shamiyana, games on the lawn.</p></li>
+    <li class="reveal" data-peek="nightGarden" data-peek-cap="The yellow walls make a ready backdrop after dark."><span class="mono">02</span><h3>Launches</h3><p>A styled backdrop, an arrival through the yellow door, and lights that photograph well after dark.</p></li>
+    <li class="reveal" data-peek="dayPath" data-peek-cap="Seating along the stone path, speaker and two mics on hand."><span class="mono">03</span><h3>Conferences and talks</h3><p>Small-format panels and workshops, with a Bluetooth speaker and two cordless mics ready.</p></li>
+    <li class="reveal" data-peek="lightTree" data-peek-cap="Games by day, fairy lights for the evening wind-down."><span class="mono">04</span><h3>Family days</h3><p>Bouncy castles, a kids' play area, caricature and tattoo artists, all on request.</p></li>
   </ol>
+  <figure class="peek" aria-hidden="true"><img alt="" referrerpolicy="no-referrer"><figcaption class="mono"></figcaption></figure>
   <dl class="spec reveal">
     <div><dt class="mono">Capacity</dt><dd>10 to 200, up to 150 seated</dd></div>
     <div><dt class="mono">Cover</dt><dd>German tent, 40 x 20 ft</dd></div>
@@ -330,9 +328,7 @@
     <button class="g g4" type="button" data-key="nightPath"><img data-img="nightPath" alt=""><span class="mono">The path by lamplight</span></button>
     <button class="g g5" type="button" data-key="nightCottage"><img data-img="nightCottage" alt=""><span class="mono">The cottage verandah</span></button>
     <button class="g g6" type="button" data-key="dayLawn"><img data-img="dayLawn" alt=""><span class="mono">Lawn and lily bowl</span></button>
-    <button class="g g7" type="button" data-key="palmCottage"><img data-img="palmCottage" alt=""><span class="mono">A palm wrapped in light</span></button>
   </div>
-  <p class="foot mono">Photos: Earthen Courtyard, from its Google Maps listing. More on <a href="https://www.instagram.com/earthen_courtyard/" target="_blank" rel="noopener">Instagram</a>.</p>
 </section>
 
 <div class="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
@@ -400,12 +396,12 @@
 <!-- ================= FOOTER ================= -->
 <footer class="foot-end" data-time="10:00 PM">
   <p class="mono foot-end__k">10:00 PM &middot; Lights down</p>
-  <p class="foot-end__word" aria-hidden="true">Earthen <em>Courtyard</em></p>
+  <div class="foot-end__logo" aria-hidden="true"><svg class="logo" viewBox="0 0 40 52" aria-hidden="true"><path class="logo__frame" d="M2 51V20a18 18 0 0 1 36 0v31z"/><path class="logo__door" d="M7 51V21a13 13 0 0 1 26 0v30z"/><path class="logo__fan" d="M20 21L11.5 14M20 21L15.5 10M20 21V8.2M20 21L24.5 10M20 21L28.5 14"/><path class="logo__seam" d="M20 21v30M7 21h26"/><circle class="logo__knob" cx="17.6" cy="36" r="1.1"/><circle class="logo__knob" cx="22.4" cy="36" r="1.1"/></svg><p class="foot-end__word">Earthen <em>Courtyard</em></p><p class="mono foot-end__tag">Party venue &middot; DIY studio &middot; Bengaluru</p></div>
   <div class="foot-end__grid">
     <div><h4 class="mono">Find us</h4><p>80 Feet Road, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Earthen+Courtyard+Subramanyapura" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
     <div><h4 class="mono">Talk to us</h4><p><a href="tel:+919000000000">090000 00000</a></p><p><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="https://www.instagram.com/earthen_courtyard/" target="_blank" rel="noopener">@earthen_courtyard</a></p></div>
     <div><h4 class="mono">Getting here</h4><p>About 2.2 km from Doddakallasandra metro station</p><p>About 45 km from Kempegowda International Airport</p></div>
-    <div><h4 class="mono">Credits</h4><p class="credits">Photos by Earthen Courtyard via Google Maps. 3D: HDRIs from Poly Haven (CC0), bark textures from Poly Haven and TextureCan (CC0), trees generated with ez-tree by Daniel Greenheck (MIT), textures from the three.js examples (MIT).</p></div>
+    <div><h4 class="mono">Hours</h4><p>Morning slot, 10 AM to 3 PM</p><p>Evening slot, 5 PM to 10 PM</p></div>
   </div>
   <p class="mono foot-end__base">&copy; <span data-year>2026</span> Earthen Courtyard. Styling by Craftillicious.</p>
 </footer>
@@ -417,6 +413,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

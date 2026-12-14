@@ -64,19 +64,20 @@ function finishIntro() {
   const d = $("#door");
   const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: finishIntro });
   if (reduce) { tl.to(d, { opacity: 0, duration: 0.3 }); return; }
-  tl.to(".door__line", { strokeDashoffset: 0, duration: 0.95, ease: "power2.inOut" }, 0)
-    .to(".door__fan", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 0.45)
-    .to(".door__leaf", { scaleY: 1, duration: 0.6, transformOrigin: "50% 100%", stagger: 0.06 }, 0.35)
-    .to(".door__time", { opacity: 1, duration: 0.5 }, 0.5)
-    .to(".door__word", { opacity: 1, y: 0, duration: 0.8 }, 0.62)
-    .to(".door__sub", { opacity: 1, duration: 0.6 }, 0.8)
-    .set(".door__leaf--l", { transformOrigin: "0% 50%" }, 1.25).set(".door__leaf--r", { transformOrigin: "100% 50%" }, 1.25)
-    .to(".door__glow", { opacity: 1, duration: 0.5 }, 1.25)
-    .to(".door__leaf--l", { rotateY: -108, duration: 0.85, ease: "power3.inOut" }, 1.3)
-    .to(".door__leaf--r", { rotateY: 108, duration: 0.85, ease: "power3.inOut" }, 1.3)
-    .to(".door__type", { opacity: 0, y: -10, duration: 0.4, ease: "power2.in" }, 1.85)
-    .to(".door__frame", { scale: 7, duration: 0.75, ease: "power3.in" }, 1.95)
-    .to(d, { opacity: 0, duration: 0.35, ease: "none" }, 2.4);
+  // a real arched door: it settles into view, light leaks at the seam, both leaves swing inward, and we step through
+  tl.to(".door__frame", { opacity: 1, duration: 0.7, ease: "power2.out" }, 0)
+    .from(".door__frame", { y: 18, duration: 0.9, ease: "power3.out" }, 0)
+    .to(".door__time", { opacity: 1, duration: 0.5 }, 0.25)
+    .to(".door__word", { opacity: 1, y: 0, duration: 0.8 }, 0.35)
+    .to(".door__sub", { opacity: 1, duration: 0.6 }, 0.55)
+    .to(".door__glow", { opacity: 0.35, duration: 0.4, ease: "power1.in" }, 1.0)
+    .to(".door__leaf--l", { rotateY: 78, duration: 1.15, ease: "power2.inOut" }, 1.1)
+    .to(".door__leaf--r", { rotateY: -78, duration: 1.15, ease: "power2.inOut" }, 1.1)
+    .to(".door__leaf .shade", { opacity: 0.45, duration: 1.15, ease: "power2.inOut" }, 1.1)
+    .to(".door__glow", { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.3)
+    .to(".door__type", { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" }, 2.0)
+    .to(".door__frame", { scale: 5.5, duration: 0.85, ease: "power3.in" }, 2.05)
+    .to(d, { opacity: 0, duration: 0.35, ease: "none" }, 2.55);
   $(".door__skip").addEventListener("click", () => tl.progress(1));
   setTimeout(finishIntro, 4500); // failsafe
 })();
@@ -266,21 +267,17 @@ let sQueue = null;
 function goSpace(i, dir) {
   if (sBusy) { sQueue = [i, dir]; return; }
   if (i === sIdx) return; sBusy = true;
-  dir = dir || (i > sIdx ? 1 : -1);
   const cur = spaces[sIdx], nxt = spaces[i];
-  const tl = gsap.timeline();
-  tl.to(hole, { scale: dir > 0 ? 4.4 : 0.35, duration: 0.6, ease: "power2.in" }, 0)
-    .to($(".space__text", cur), { opacity: 0, y: -16, duration: 0.35, ease: "power2.in" }, 0)
-    .to($(".space__photo img", cur), { scale: 1.0, duration: 0.6, ease: "power2.in" }, 0)
-    .add(() => {
-      sIdx = i; paintSpace(i);
-      gsap.set($(".space__photo img", nxt), { scale: 1.18 });
-      if (spacesGL) spacesGL.to(window.ecPick(nxt.dataset.img), 1.1).catch(() => {});
-      gsap.delayedCall(0.45, () => { sBusy = false; if (sQueue) { const q = sQueue; sQueue = null; const [qi, qd] = q.length ? q : [q]; if (qi !== sIdx) goSpace(qi, qd); } });
-    })
-    .fromTo(hole, { scale: dir > 0 ? 0.42 : 3.6 }, { scale: 1, duration: 1.1, ease: "expo.out" })
-    .to($(".space__photo img", nxt), { scale: 1.12, duration: 1.4, ease: "expo.out" }, "<")
-    .fromTo($(".space__text", nxt), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9 }, "<0.15");
+  // a calm cross-fade inside the same doorway: no zoom, nothing jumps
+  const tl = gsap.timeline({ onComplete: () => { cur.classList.remove("is-on"); gsap.set($(".space__photo", cur), { opacity: 1 }); sBusy = false; if (sQueue) { const [qi, qd] = sQueue; sQueue = null; if (qi !== sIdx) goSpace(qi, qd); } } });
+  sIdx = i; sDots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+  nxt.classList.add("is-on"); nxt.setAttribute("aria-hidden", "false"); cur.setAttribute("aria-hidden", "true");
+  gsap.set(nxt, { zIndex: 2 }); gsap.set(cur, { zIndex: 1 });
+  if (spacesGL) spacesGL.to(window.ecPick(nxt.dataset.img), 0.9).catch(() => {});
+  tl.to($(".space__text", cur), { opacity: 0, y: -10, duration: 0.3, ease: "power2.in" }, 0)
+    .fromTo($(".space__photo", nxt), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0)
+    .fromTo($(".space__text", nxt), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.35)
+    .add(() => gsap.set([cur, nxt], { clearProps: "zIndex" }));
 }
 const stepSpace = (d) => { const base = sQueue ? sQueue[0] : sIdx; goSpace((base + d + spaces.length) % spaces.length, d); };
 $(".spaces__ui .next").addEventListener("click", () => stepSpace(1));
@@ -295,14 +292,30 @@ stage.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") goSpace((
     if (!drag) return;
     dx = e.clientX - sx;
     if (lock === null && (Math.abs(dx) > 8 || Math.abs(e.clientY - sy) > 8)) lock = Math.abs(dx) > Math.abs(e.clientY - sy) ? "x" : "y";
-    if (lock === "x") gsap.set(hole, { scale: 1 + Math.min(1.4, Math.abs(dx) / 260) });
   }, { passive: true });
   const end = () => {
     if (!drag) return; drag = false;
     if (lock === "x" && Math.abs(dx) > 70) { dx < 0 ? goSpace((sIdx + 1) % spaces.length, 1) : goSpace((sIdx - 1 + spaces.length) % spaces.length, -1); }
-    else gsap.to(hole, { scale: 1, duration: 0.6 });
   };
   addEventListener("pointerup", end); addEventListener("pointercancel", end);
+})();
+
+/* ================= TEAMS: hover a line to see the place ================= */
+(() => {
+  const peek = $(".teams .peek"); if (!peek) return;
+  const im = $("img", peek), cap = $("figcaption", peek);
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  $$(".teams__list li[data-peek]").forEach((li) => {
+    const show = () => { im.src = window.ecPick(li.dataset.peek, 640); im.alt = $("h3", li).textContent; cap.textContent = li.dataset.peekCap; peek.classList.add("is-on"); };
+    if (fine) {
+      li.addEventListener("mouseenter", show);
+      li.addEventListener("mouseleave", () => peek.classList.remove("is-on"));
+      li.addEventListener("mousemove", (e) => gsap.to(peek, { x: e.clientX + 24, y: e.clientY - 120, duration: 0.5, ease: "power3.out" }));
+    } else {
+      li.addEventListener("click", () => { const r = li.getBoundingClientRect(); gsap.set(peek, { x: Math.max(12, innerWidth - 292), y: r.top - 230 }); peek.classList.contains("is-on") && im.alt === $("h3", li).textContent ? peek.classList.remove("is-on") : show(); });
+    }
+  });
+  addEventListener("scroll", () => !fine && peek.classList.remove("is-on"), { passive: true });
 })();
 
 /* ================= PLANNER ================= */
@@ -416,11 +429,11 @@ async function mountWalk() {
   window.__walkMode = walkMode;
   if (walkMode === "photo") {
     walk.classList.add("is-photo"); walkUI.loader.classList.add("is-done");
-    const m = await import("./walk3d-stops.js"); walkStops = m.STOPS;
+    const m = await import("./walk3d-stops.js?v=2"); walkStops = m.STOPS;
     showWalkPhoto(0); setWalkCard(0); walkMounting = false; return;
   }
   try {
-    const m = await import("./walk3d.js");
+    const m = await import("./walk3d.js?v=2");
     buildHotspots(m.STOPS);
     const hsEls = () => $$(".hs", walkUI.hs);
     walkApi = await m.mount(walk, {

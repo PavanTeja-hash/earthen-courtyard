@@ -21,7 +21,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* ------------------------------------------------------------------ */
 /* Story stops: camera rail + hotspots (facts verified, see README)    */
 /* ------------------------------------------------------------------ */
-import { STOPS } from "./walk3d-stops.js";
+import { STOPS } from "./walk3d-stops.js?v=2";
 export { STOPS };
 
 // camera rail (position, look-at). Checked against every collider with a clearance margin.
@@ -31,7 +31,7 @@ const RAIL = [
   { p: [0.0, 1.66, 17.2], l: [0.2, 1.1, 4.0] },   // through the door
   { p: [0.0, 1.68, 8.8], l: [0.0, 1.0, -4.0] }, // down the path
   { p: [3.8, 2.0, 4.8], l: [6.4, 0.4, 0.4] },     // step onto the lawn, bowls
-  { p: [1.1, 2.15, 3.4], l: [-6.0, 3.6, -6.5] }, // turn to the light tree
+  { p: [1.1, 2.15, 3.4], l: [-7.4, 3.6, -7.0] }, // turn to the light tree
   { p: [0.2, 1.85, -8.4], l: [0.0, 2.1, -18.0] }, // approach the cottage
   { p: [3.6, 5.2, -13.2], l: [-1.0, 0.6, 6.0] },  // rise and look back over the garden
 ];
@@ -362,17 +362,19 @@ export async function mount(root, opts = {}) {
   const place = (name, x, z, s = 1, ry = 0) => {
     const p = protos[name]; if (!p) return null;
     const def = treeDefs.find((d) => d[0] === name); const base = def ? def[1] : 1;
-    const c = p.clone(true); c.position.set(x, 0, z); c.scale.setScalar(base * s); c.rotation.y = ry; scene.add(c);
+    const c = p.clone(true); c.position.set(x, 0, z); c.scale.setScalar(base * s); c.rotation.y = ry;
+    scene.add(c);
     // trunk collider (a narrow column, the canopy sits well above head height)
     const r0 = name.startsWith("Oak") ? 0.9 : name.startsWith("Bush") ? 0.8 : 0.45; colliders.push(new THREE.Box3(new THREE.Vector3(x - r0 * s, 0, z - r0 * s), new THREE.Vector3(x + r0 * s, 4.5, z + r0 * s)));
     return c;
   };
-  const lightTree = place(big, -6.2, -6.0, 1.0, 0.4);  // the big tree hung with light strands
-  place(big, 7.4, 2.6, 0.85, 2.1);
+  // canopies after the gate sit clear of the camera line, so the only leaves you pass through are at the door
+  const lightTree = place(big, -7.6, -6.6, 1.0, 0.4);  // the big tree hung with light strands
+  place(big, 11.6, 0.6, 0.85, 2.1);
   place("Oak Medium", -8.6, 13.5, 0.9, 1.2);
   place("Oak Medium", 8.6, -12.5, 0.95, 4.0);
   const pine = "Pine Small";
-  [[-3.4, 15.8], [3.5, 12.6], [-3.4, 4.2], [3.6, -5.6], [-3.4, -12.2], [8.8, 15.5], [-9.4, -16.5]].forEach(([x, z], i) => place(pine, x, z, 0.46 + (i % 3) * 0.06, i * 1.3));
+  [[-3.4, 15.8], [3.5, 12.6], [-4.8, 4.2], [5.2, -5.6], [-4.8, -12.2], [8.8, 15.5], [-9.4, -16.5]].forEach(([x, z], i) => place(pine, x, z, 0.46 + (i % 3) * 0.06, i * 1.3));
   if (!lo) {
     place("Ash Medium", 9.2, 9.6, 0.75, 0.6);
     [[-10.6, 4], [-10.5, -2], [10.6, -6], [10.5, 12], [-10.6, 17.5], [6.0, -18.6], [-6.0, -18.8], [10.6, 18.0]].forEach(([x, z], i) => place(i % 2 ? "Bush 2" : "Bush 1", x, z, 0.9 + (i % 3) * 0.12, i));
@@ -383,7 +385,8 @@ export async function mount(root, opts = {}) {
   const strands = lo ? 14 : 26;
   for (let i = 0; i < strands; i++) {
     const a = (i / strands) * Math.PI * 2 + rnd() * 0.2, r = 1.6 + rnd() * 2.2;
-    const x = -6.2 + Math.cos(a) * r, z = -6.0 + Math.sin(a) * r, top = 6.4 + rnd() * 0.8, len = 2.0 + rnd() * 1.6;
+    const cx0 = lightTree ? lightTree.position.x : -6.2, cz0 = lightTree ? lightTree.position.z : -6.0;
+    const x = cx0 + Math.cos(a) * r, z = cz0 + Math.sin(a) * r, top = 6.4 + rnd() * 0.8, len = 2.0 + rnd() * 1.6;
     const pts = [new THREE.Vector3(x, top, z), new THREE.Vector3(x, top - len, z)];
     wires.add(new THREE.Mesh(track(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 2, 0.004, 3)), M.wire));
     const n = lo ? 5 : 9;

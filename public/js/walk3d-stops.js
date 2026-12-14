@@ -6,7 +6,7 @@ export const STOPS = [
     text: "A long path of stone slabs, edged in white and lined with lamp bollards, runs the length of the garden." },
   { key: "lawn", label: "The lawn", anchor: [5.4, 0.6, 1.0],
     text: "Soft artificial turf under mature trees. 10 to 200 guests, up to 150 seated. A 40 x 20 ft transparent, waterproof German tent can cover the main lawn." },
-  { key: "lights", label: "Strands of light", anchor: [-6.2, 4.2, -6.0],
+  { key: "lights", label: "Strands of light", anchor: [-7.6, 4.2, -6.6],
     text: "After dark, strands of fairy lights fall from the trees. Full venue lighting, with a 5 hour power backup on evening slots." },
   { key: "cottage", label: "The cottage", anchor: [0, 2.6, -16.6],
     text: "A tiled-roof cottage with a white picket verandah closes the garden. On site: a private change room, a toilet and a mini fridge for the cake." },
