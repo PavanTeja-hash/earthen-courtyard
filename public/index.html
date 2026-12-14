@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Earthen Courtyard | Garden party venue, Subramanyapura, Bengaluru</title>
+<meta name="description" content="Earthen Courtyard is a garden party venue and DIY studio in Subramanyapura, South Bengaluru, behind a yellow arched door. Lawns, stone paths, a cottage verandah and strands of light, for 10 to 200 guests.">
+<meta name="theme-color" content="#13200f">
+<meta property="og:title" content="Earthen Courtyard, Bengaluru">
+<meta property="og:description" content="Behind a yellow door: a garden for 10 to 200 guests, from golden hour to lights down.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/examples/jsm/postprocessing/Pass.js": "./vendor/three-addons/Pass.js",
+  "postprocessing": "./vendor/postprocessing.min.js",
+  "n8ao": "./vendor/n8ao.min.js"
+} }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EventVenue","name":"Earthen Courtyard","address":{"@type":"PostalAddress","streetAddress":"80 Feet Road, Jayanagar Housing Society Layout, Subramanyapura","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"},"maximumAttendeeCapacity":200,"sameAs":["https://www.instagram.com/earthen_courtyard/"]}
+</script>
+</head>
+<body data-theme="day" class="is-loading">
+
+<!-- ================= INTRO: the yellow door ================= -->
+<div class="door" id="door" aria-hidden="true">
+  <div class="door__wall"></div>
+  <div class="door__frame">
+    <svg class="door__arch" viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet">
+      <path class="door__line" d="M10 300 V110 A90 90 0 0 1 190 110 V300" />
+      <path class="door__fan" d="M100 110 Q70 70 30 90 M100 110 Q85 55 60 40 M100 110 Q100 45 100 22 M100 110 Q115 55 140 40 M100 110 Q130 70 170 90" />
+    </svg>
+    <div class="door__leaves">
+      <div class="door__leaf door__leaf--l"><i></i></div>
+      <div class="door__leaf door__leaf--r"><i></i></div>
+    </div>
+    <div class="door__glow"></div>
+  </div>
+  <div class="door__type">
+    <p class="mono door__time">4:30 PM</p>
+    <p class="door__word">Earthen <em>Courtyard</em></p>
+    <p class="mono door__sub">Party venue &middot; DIY studio</p>
+  </div>
+  <button class="door__skip mono" type="button" aria-label="Skip intro">Skip</button>
+</div>
+
+<div class="veil" aria-hidden="true"></div>
+<canvas class="bokeh" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 29V12a10 10 0 0 1 20 0v17z"/></svg></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Earthen Courtyard, back to top">
+    <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M2 29V12a10 10 0 0 1 20 0v17z"/><path d="M12 29V12" /></svg>
+    <span>Earthen <em>Courtyard</em></span>
+  </a>
+  <div class="nav__clock mono" aria-live="off"><i></i><span data-clock>4:30 PM</span></div>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#spaces">Spaces</a>
+    <a href="#plan">Plan</a>
+    <a href="#walk">Walk</a>
+    <a href="#teams">Teams</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="nav__sound mono" type="button" aria-pressed="false" aria-label="Turn evening sound on"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
+  <a class="btn btn--gold nav__cta magnetic" href="#rsvp">Check your date</a>
+  <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#arrival"><span class="mono">4:40</span>Arrival</a>
+    <a href="#spaces"><span class="mono">4:55</span>Spaces</a>
+    <a href="#plan"><span class="mono">5:10</span>Plan your day</a>
+    <a href="#walk"><span class="mono">5:30</span>Walk the garden</a>
+    <a href="#teams"><span class="mono">8:40</span>For teams</a>
+    <a href="#gallery"><span class="mono">9:00</span>Gallery</a>
+    <a href="#faq"><span class="mono">9:30</span>Questions</a>
+  </nav>
+  <a class="btn btn--gold" href="#rsvp">Check your date</a>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-time="4:30 PM">
+  <div class="hero__media">
+    <canvas class="hero__gl" aria-hidden="true"></canvas>
+    <div class="hero__fallback">
+      <img data-img="dayPath" data-eager alt="">
+      <img data-img="nightPath" alt="">
+      <img data-img="nightCottage" alt="">
+      <img data-img="lightTree" alt="">
+    </div>
+    <video class="hero__video" muted loop playsinline preload="none" data-src="videos/hero.mp4" aria-hidden="true"></video>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__grid">
+    <p class="hero__kicker mono"><span class="dot"></span>Subramanyapura, South Bengaluru</p>
+    <h1 class="hero__title" aria-label="Earthen Courtyard">
+      <span class="ln"><span class="w">Earthen</span></span>
+      <span class="ln ln--2"><span class="w"><em>Courtyard</em></span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lede">A garden behind a yellow door. Stone paths, soft lawns and strands of light for haldis, engagements, birthdays and team days, <b>10 to 200 guests</b>.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold magnetic" href="#rsvp">Check your date</a>
+        <a class="btn btn--line" href="#walk">Walk the garden</a>
+      </div>
+    </div>
+    <div class="hero__index mono"><span data-hi>01</span> / 04 <span class="hero__cap" data-hcap>The path, by afternoon</span></div>
+    <p class="hero__hint mono">Move to light the garden</p>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Party venue</span><b></b><span>DIY studio</span><b></b><span>10 to 200 guests</span><b></b><span>Morning and evening slots</span><b></b><span>Styled in-house</span><b></b><span>80 Feet Road, Subramanyapura</span><b></b>
+    <span>Party venue</span><b></b><span>DIY studio</span><b></b><span>10 to 200 guests</span><b></b><span>Morning and evening slots</span><b></b><span>Styled in-house</span><b></b><span>80 Feet Road, Subramanyapura</span><b></b>
+  </div>
+</div>
+
+<!-- ================= I. ARRIVAL ================= -->
+<section class="arrival chapter" id="arrival" data-time="4:40 PM">
+  <header class="chap">
+    <span class="chap__n mono">I</span><span class="chap__t mono">4:40 PM</span><span class="chap__rule"></span><span class="chap__name mono">Arrival</span>
+  </header>
+  <div class="arrival__grid">
+    <h2 class="display split">You arrive through a <em>yellow door.</em></h2>
+    <figure class="arch arch--tall reveal-img"><img data-img="dayPath" data-px="900" alt=""></figure>
+    <div class="arrival__copy">
+      <p class="lead reveal">On the 80 Feet Road in Subramanyapura, a white wall and a sunflower-yellow arched door. Step through and the city goes quiet: a long stone path between white kerbs, soft lawns on either side, terracotta bowls of lilies, and old trees that will hold the lights tonight.</p>
+      <p class="reveal">Earthen Courtyard is a party venue and DIY studio. Every celebration here is dressed by its own in-house stylists, Craftillicious, so the people who know the garden best design your day in it.</p>
+      <p class="badge mono reveal"><i></i>Listed on Google as women-owned</p>
+    </div>
+    <figure class="arch arch--small reveal-img"><img data-img="dayLawn" data-px="600" alt=""></figure>
+  </div>
+  <ul class="facts">
+    <li><b data-count="200">0</b><span>guests at most, standing</span></li>
+    <li><b data-count="150">0</b><span>seated on the lawn<sup>1</sup></span></li>
+    <li><b data-count="2">0</b><span>slots a day, morning or evening</span></li>
+    <li><b data-count="4.5" data-dec="1">0</b><span>on Google, from 290 reviews</span></li>
+  </ul>
+  <p class="foot mono"><sup>1</sup> As listed on WedMeGood. Other figures from the venue's own site and Google listing.</p>
+</section>
+
+<!-- ================= II. SPACES (doorways) ================= -->
+<section data-full class="spaces" id="spaces" data-time="4:55 PM">
+  <header class="chap chap--abs">
+    <span class="chap__n mono">II</span><span class="chap__t mono">4:55 PM</span><span class="chap__rule"></span><span class="chap__name mono">Spaces</span>
+  </header>
+  <div class="spaces__stage" tabindex="0" aria-roledescription="carousel" aria-label="Spaces of the garden. Drag, swipe or use the arrow keys.">
+    <article class="space" data-img="nightPath">
+      <div class="space__photo"><img data-img="nightPath" alt=""></div>
+      <div class="space__text"><p class="mono">01 &middot; The path</p><h3>Stone, kerb and <em>lamplight</em></h3><p>A long walk of stone slabs edged in white, lit by lamp bollards from the yellow gate to the cottage steps.</p><ul class="mono"><li>Bollard lit</li><li>Side path to the east lawn</li></ul></div>
+    </article>
+    <article class="space" data-img="dayLawn">
+      <div class="space__photo"><img data-img="dayLawn" alt=""></div>
+      <div class="space__text"><p class="mono">02 &middot; The lawn</p><h3>Room for <em>everyone</em></h3><p>Soft artificial turf under mature trees, with lily bowls along the edges. A 40 x 20 ft transparent, waterproof German tent can cover the main lawn.</p><ul class="mono"><li>10 to 200 guests</li><li>Up to 150 seated</li></ul></div>
+    </article>
+    <article class="space" data-img="lightTree">
+      <div class="space__photo"><img data-img="lightTree" alt=""></div>
+      <div class="space__text"><p class="mono">03 &middot; The light tree</p><h3>Strands that <em>fall</em></h3><p>After dark the trees come alive with falling strands of fairy lights. Full venue lighting, with a 5 hour power backup for evening slots.</p><ul class="mono"><li>Evening 5 PM to 10 PM</li><li>5 hr power backup</li></ul></div>
+    </article>
+    <article class="space" data-img="nightCottage">
+      <div class="space__photo"><img data-img="nightCottage" alt=""></div>
+      <div class="space__text"><p class="mono">04 &middot; The cottage</p><h3>A verandah to <em>gather on</em></h3><p>A tiled-roof cottage with a white picket verandah closes the garden. On site you also have a private change room, a toilet and a mini fridge for the cake.</p><ul class="mono"><li>Private change room</li><li>Cake fridge</li></ul></div>
+    </article>
+    <article class="space" data-img="nightGarden">
+      <div class="space__photo"><img data-img="nightGarden" alt=""></div>
+      <div class="space__text"><p class="mono">05 &middot; The yellow walls</p><h3>Sunflower <em>timber</em></h3><p>Yellow timber walls and gates run along the back of the garden, the same yellow as the front door. A shamiyana dining setup of 40 x 15 ft is available for meals.</p><ul class="mono"><li>Shamiyana 40 x 15 ft</li><li>Frying canopy for caterers</li></ul></div>
+    </article>
+    <div class="spaces__door" aria-hidden="true"><span class="hole"></span></div>
+    <canvas class="spaces__gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="spaces__ui">
+    <button class="round prev" type="button" aria-label="Previous space">&larr;</button>
+    <div class="spaces__dots" role="tablist"></div>
+    <button class="round next" type="button" aria-label="Next space">&rarr;</button>
+    <p class="spaces__hint mono">Drag or swipe through the doorway</p>
+  </div>
+</section>
+
+<!-- ================= III. PLANNER ================= -->
+<section class="plan chapter" id="plan" data-time="5:10 PM">
+  <header class="chap">
+    <span class="chap__n mono">III</span><span class="chap__t mono">5:10 PM</span><span class="chap__rule"></span><span class="chap__name mono">Plan your celebration</span>
+  </header>
+  <div class="plan__grid">
+    <div class="plan__form">
+      <h2 class="display split">Sketch your day, <em>see it take shape.</em></h2>
+
+      <fieldset class="field"><legend class="mono">The occasion</legend>
+        <div class="chips" data-name="occasion">
+          <button type="button" class="chip is-on" data-v="Haldi" data-slot="morning">Haldi</button>
+          <button type="button" class="chip" data-v="Mehendi" data-slot="morning">Mehendi</button>
+          <button type="button" class="chip" data-v="Engagement" data-slot="evening">Engagement</button>
+          <button type="button" class="chip" data-v="Intimate wedding" data-slot="morning">Intimate wedding</button>
+          <button type="button" class="chip" data-v="Reception" data-slot="evening">Reception</button>
+          <button type="button" class="chip" data-v="Birthday" data-slot="evening">Birthday</button>
+          <button type="button" class="chip" data-v="Baby shower" data-slot="morning">Baby shower</button>
+          <button type="button" class="chip" data-v="Naming ceremony" data-slot="morning">Naming ceremony</button>
+          <button type="button" class="chip" data-v="Team offsite" data-slot="morning">Team offsite</button>
+          <button type="button" class="chip" data-v="Conference or talk" data-slot="morning">Conference or talk</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Guests <output data-guests-out>80</output></legend>
+        <input class="range" type="range" min="10" max="200" step="5" value="80" aria-label="Number of guests" data-guests>
+        <div class="range__scale mono"><span>10</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Time of day</legend>
+        <div class="seg" data-name="slot">
+          <button type="button" class="is-on" data-v="morning">Morning <small>10 AM to 3 PM</small></button>
+          <button type="button" data-v="evening">Evening <small>5 PM to 10 PM</small></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Setting</legend>
+        <div class="chips" data-name="setting" data-multi>
+          <button type="button" class="chip is-on" data-v="Open lawn">Open lawn</button>
+          <button type="button" class="chip" data-v="German tent (40 x 20 ft)">German tent</button>
+          <button type="button" class="chip" data-v="Shamiyana dining (40 x 15 ft)">Shamiyana dining</button>
+          <button type="button" class="chip" data-v="Cottage verandah">Cottage verandah</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Extra hours beyond the buffer <output data-extra-out>0</output></legend>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer extra hours">&minus;</button><span data-extra>0</span><button type="button" data-step="1" aria-label="More extra hours">+</button></div>
+      </fieldset>
+    </div>
+
+    <aside class="plan__card" aria-live="polite">
+      <div class="plan__photo"><img class="pa" data-img="dayLawn" alt=""><img class="pb" data-img="lightTree" alt=""><span class="plan__stamp mono" data-stamp>Morning</span></div>
+      <div class="plan__sum">
+        <p class="mono plan__eyebrow">Your celebration</p>
+        <h3 data-sum-title>A haldi for 80</h3>
+        <dl>
+          <div><dt class="mono">When</dt><dd data-sum-when>Morning slot, 10 AM to 3 PM</dd></div>
+          <div><dt class="mono">Setting</dt><dd data-sum-setting>Open lawn</dd></div>
+          <div><dt class="mono">Venue rental</dt><dd><b data-sum-price>&#8377;38,000</b> <small>excl. GST</small></dd></div>
+        </dl>
+        <p class="plan__note">Venue rental as listed by Earthen Courtyard for this guest count and slot, plus any extra hours at &#8377;2,000 each. Styling, catering and add-ons are quoted separately. 50% advance confirms the date.</p>
+        <a class="btn btn--gold magnetic plan__send" href="#" data-plan-send>Send this plan on WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= IV. THE WALK (3D) ================= -->
+<section data-full class="walk" id="walk" data-time="5:30 PM">
+  <div class="walk__stage">
+    <canvas class="walk__canvas" aria-label="Illustrative 3D walk through the garden, from the yellow door to the cottage, from golden hour to night"></canvas>
+    <div class="walk__photo" aria-hidden="true"><img data-img="nightPath" alt=""><video muted playsinline preload="none" data-src="videos/walkthrough.mp4"></video></div>
+    <div class="walk__loader"><div class="walk__ring"><svg viewBox="0 0 24 30"><path d="M2 29V12a10 10 0 0 1 20 0v17z"/></svg></div><p class="mono">Setting up the garden &middot; <span data-pct>0</span>%</p></div>
+    <header class="walk__hud">
+      <p class="mono walk__chap"><span>IV</span> Walk the garden</p>
+      <p class="walk__time"><span data-walk-clock>5:30</span><small class="mono" data-walk-ampm>PM</small></p>
+      <p class="walk__stop" data-walk-stop>The yellow door</p>
+    </header>
+    <div class="walk__hotspots"></div>
+    <div class="glass walk__card" role="dialog" aria-hidden="true">
+      <button class="glass__x" type="button" aria-label="Close">&times;</button>
+      <p class="mono" data-card-k></p><h3 data-card-t></h3><p data-card-p></p>
+    </div>
+    <div class="walk__track mono" aria-hidden="true"><i></i></div>
+    <p class="walk__label mono">Illustrative model, not to scale</p>
+  </div>
+</section>
+
+<!-- ================= V. FILM ================= -->
+<section data-full class="film" id="film" data-time="8:15 PM">
+  <div class="film__pin">
+    <div class="film__frame">
+      <img class="film__img" data-img="palmCottage" alt="">
+      <video class="film__video" muted playsinline preload="none" data-src="videos/film.mp4"></video>
+      <div class="film__sweep"></div>
+    </div>
+    <div class="film__type">
+      <p class="mono">V &middot; 8:15 PM</p>
+      <h2 class="display"><span>And then,</span> <em>the lights.</em></h2>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VI. TEAMS ================= -->
+<section class="teams chapter" id="teams" data-time="8:40 PM">
+  <header class="chap">
+    <span class="chap__n mono">VI</span><span class="chap__t mono">8:40 PM</span><span class="chap__rule"></span><span class="chap__name mono">For teams</span>
+  </header>
+  <div class="teams__grid">
+    <h2 class="display split">Take the offsite <em>outdoors.</em></h2>
+    <p class="lead reveal">Offsites, launches, family days and small talks feel different under trees. A private, lit, weatherproof garden in South Bengaluru, without the formality of a banquet hall.</p>
+  </div>
+  <ol class="teams__list">
+    <li class="reveal"><span class="mono">01</span><h3>Offsites</h3><p>Sessions under the clear tent, lunch from the shamiyana, games on the lawn.</p></li>
+    <li class="reveal"><span class="mono">02</span><h3>Launches</h3><p>A styled backdrop, an arrival through the yellow door, and lights that photograph well after dark.</p></li>
+    <li class="reveal"><span class="mono">03</span><h3>Conferences and talks</h3><p>Small-format panels and workshops, with a Bluetooth speaker and two cordless mics ready.</p></li>
+    <li class="reveal"><span class="mono">04</span><h3>Family days</h3><p>Bouncy castles, a kids' play area, caricature and tattoo artists, all on request.</p></li>
+  </ol>
+  <dl class="spec reveal">
+    <div><dt class="mono">Capacity</dt><dd>10 to 200, up to 150 seated</dd></div>
+    <div><dt class="mono">Cover</dt><dd>German tent, 40 x 20 ft</dd></div>
+    <div><dt class="mono">Dining</dt><dd>Shamiyana, 40 x 15 ft</dd></div>
+    <div><dt class="mono">Sound</dt><dd>Speaker and 2 cordless mics</dd></div>
+    <div><dt class="mono">Power</dt><dd>5 hr backup, evening slots</dd></div>
+    <div><dt class="mono">Food</dt><dd>Your caterer, finishing on site</dd></div>
+  </dl>
+</section>
+
+<!-- ================= VII. GALLERY ================= -->
+<section class="gallery chapter" id="gallery" data-time="9:00 PM">
+  <header class="chap">
+    <span class="chap__n mono">VII</span><span class="chap__t mono">9:00 PM</span><span class="chap__rule"></span><span class="chap__name mono">Gallery</span>
+  </header>
+  <h2 class="display split gallery__h">The garden, <em>in its own light.</em></h2>
+  <div class="gallery__grid">
+    <button class="g g1" type="button" data-key="nightGarden"><img data-img="nightGarden" alt=""><span class="mono">Yellow walls after dark</span></button>
+    <button class="g g2" type="button" data-key="lightTree"><img data-img="lightTree" alt=""><span class="mono">The light tree</span></button>
+    <button class="g g3" type="button" data-key="dayPath"><img data-img="dayPath" alt=""><span class="mono">The path by afternoon</span></button>
+    <button class="g g4" type="button" data-key="nightPath"><img data-img="nightPath" alt=""><span class="mono">The path by lamplight</span></button>
+    <button class="g g5" type="button" data-key="nightCottage"><img data-img="nightCottage" alt=""><span class="mono">The cottage verandah</span></button>
+    <button class="g g6" type="button" data-key="dayLawn"><img data-img="dayLawn" alt=""><span class="mono">Lawn and lily bowl</span></button>
+    <button class="g g7" type="button" data-key="palmCottage"><img data-img="palmCottage" alt=""><span class="mono">A palm wrapped in light</span></button>
+  </div>
+  <p class="foot mono">Photos: Earthen Courtyard, from its Google Maps listing. More on <a href="https://www.instagram.com/earthen_courtyard/" target="_blank" rel="noopener">Instagram</a>.</p>
+</section>
+
+<div class="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lightbox__x" type="button" aria-label="Close">&times;</button>
+  <button class="round lightbox__prev" type="button" aria-label="Previous photo">&larr;</button>
+  <figure><img alt=""><figcaption class="mono"></figcaption></figure>
+  <button class="round lightbox__next" type="button" aria-label="Next photo">&rarr;</button>
+</div>
+
+<!-- ================= VIII. NOTES + FAQ ================= -->
+<section class="faq chapter" id="faq" data-time="9:30 PM">
+  <header class="chap">
+    <span class="chap__n mono">VIII</span><span class="chap__t mono">9:30 PM</span><span class="chap__rule"></span><span class="chap__name mono">Questions</span>
+  </header>
+  <div class="faq__grid">
+    <div class="faq__side">
+      <h2 class="display split">Good to <em>know.</em></h2>
+      <ul class="notes mono reveal">
+        <li>Alcohol free venue</li>
+        <li>In-house styling only</li>
+        <li>No confetti or cold fireworks</li>
+        <li>Music softens 9:30 PM, ends 10 PM</li>
+        <li>Street parking on 80 Feet Road</li>
+      </ul>
+      <p class="reveal">Anything else? <a href="https://wa.me/919000000000" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+    </div>
+    <div class="faq__list">
+      <details><summary>How many guests can the garden host?</summary><div><p>From 10 to 200 guests. The lawn seats up to 150, with room for 200 standing.</p></div></details>
+      <details><summary>What are the slot timings?</summary><div><p>Morning, 10 AM to 3 PM, or evening, 5 PM to 10 PM. Each slot is 5 hours of rental plus a 1 hour buffer. Extra hours beyond the buffer are &#8377;2,000 each.</p></div></details>
+      <details><summary>What does the venue cost?</summary><div><p>Venue rental is listed from &#8377;35,000 (morning, 10 to 50 guests) to &#8377;59,000 (evening, 150 to 200 guests), excluding GST. Try the planner above for your numbers, and confirm on WhatsApp.</p></div></details>
+      <details><summary>Can we bring our own caterer?</summary><div><p>Yes. There are no in-house caterers. Your caterer can plate, fry and grill on site, but not cook from scratch. One canopy is provided for frying or heating, and the team can recommend caterers.</p></div></details>
+      <details><summary>Can we bring our own decorator?</summary><div><p>No. All styling is by the in-house studio, Craftillicious. Outside decorators are not permitted.</p></div></details>
+      <details><summary>What if it rains?</summary><div><p>A transparent, waterproof German tent of 40 x 20 ft can cover the main lawn, and dining can sit under a 40 x 15 ft shamiyana.</p></div></details>
+      <details><summary>How do we confirm a date?</summary><div><p>A 50% advance confirms the booking and is non-refundable. The balance is due 2 to 3 days before the event, with a &#8377;3,000 refundable cleanup deposit.</p></div></details>
+      <details><summary>Is there a room to get ready?</summary><div><p>Yes. A private change room, a toilet with soap and tissues, and a mini fridge for the cake.</p></div></details>
+      <details><summary>Is the food vegetarian only?</summary><div><p>Please <a href="https://wa.me/919000000000" target="_blank" rel="noopener">ask us on WhatsApp</a> and we will confirm the food policy for your event.</p></div></details>
+      <details><summary>Can we visit first?</summary><div><p>Yes. Message us on WhatsApp to set a time for a site visit.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IX. RSVP ================= -->
+<section class="rsvp" id="rsvp" data-time="9:45 PM">
+  <form class="invite" id="invite" novalidate>
+    <svg class="invite__door" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 29V12a10 10 0 0 1 20 0v17z"/><path d="M12 29V12"/></svg>
+    <p class="mono invite__k">IX &middot; 9:45 PM &middot; Kindly reply</p>
+    <h2 class="invite__h">Check your date</h2>
+    <p class="invite__body">
+      I am <label class="blank"><span class="sr">Your name</span><input name="name" autocomplete="name" placeholder="your name" required></label>,
+      planning <label class="blank blank--sel"><span class="sr">Occasion</span><select name="occasion" required>
+        <option value="" disabled selected>an occasion</option><option>a haldi</option><option>a mehendi</option><option>an engagement</option><option>an intimate wedding</option><option>a reception</option><option>a birthday</option><option>a baby shower</option><option>a naming ceremony</option><option>a team offsite</option><option>a conference or talk</option><option>something else</option>
+      </select></label>
+      on <label class="blank blank--date"><span class="sr">Date</span><input type="date" name="date" required></label>
+      for about <label class="blank blank--n"><span class="sr">Guests</span><input type="number" name="guests" inputmode="numeric" min="10" max="200" placeholder="guests" required></label> guests.
+      Reach me on <label class="blank"><span class="sr">Phone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="phone number" required></label>.
+    </p>
+    <p class="invite__err" role="alert"></p>
+    <button class="btn btn--gold magnetic" type="submit">Send on WhatsApp</button>
+    <p class="mono invite__alt">or call <a href="tel:+919000000000">090000 00000</a></p>
+  </form>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot-end" data-time="10:00 PM">
+  <p class="mono foot-end__k">10:00 PM &middot; Lights down</p>
+  <p class="foot-end__word" aria-hidden="true">Earthen <em>Courtyard</em></p>
+  <div class="foot-end__grid">
+    <div><h4 class="mono">Find us</h4><p>80 Feet Road, Jayanagar Housing Society Layout, Subramanyapura, Bengaluru, Karnataka</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Earthen+Courtyard+Subramanyapura" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+    <div><h4 class="mono">Talk to us</h4><p><a href="tel:+919000000000">090000 00000</a></p><p><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="https://www.instagram.com/earthen_courtyard/" target="_blank" rel="noopener">@earthen_courtyard</a></p></div>
+    <div><h4 class="mono">Getting here</h4><p>About 2.2 km from Doddakallasandra metro station</p><p>About 45 km from Kempegowda International Airport</p></div>
+    <div><h4 class="mono">Credits</h4><p class="credits">Photos by Earthen Courtyard via Google Maps. 3D: HDRIs from Poly Haven (CC0), bark textures from Poly Haven and TextureCan (CC0), trees generated with ez-tree by Daniel Greenheck (MIT), textures from the three.js examples (MIT).</p></div>
+  </div>
+  <p class="mono foot-end__base">&copy; <span data-year>2026</span> Earthen Courtyard. Styling by Craftillicious.</p>
+</footer>
+
+<a class="pill" href="#rsvp">Check your date</a>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="js/images.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
