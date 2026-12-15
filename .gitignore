@@ -4,3 +4,6 @@ qa/artifacts/
 raw-videos/
 test-results/
 playwright-report/
+
+# original downloads; the site uses the graded .webp copies
+public/img/photos/*.jpg
